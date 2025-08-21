@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {% load static %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+    />
+
+    <link
+      rel="icon"
+      href="{% static 'img/site-pic.ico' %}"
+      type="image/icon type"
+    />
+
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+    <title>Weather Forecast Prediction</title>
+
+
+  </head>
+  <body>
+    <main class="{{ description }}" style="height: 100vh; overflow-y: auto;">
+      <section class="side-container">
+        <form method="POST">
+          {% csrf_token %}
+          <div class="search-container">
+            <div
+              style="width: 22px; height: 22px; color: white"
+              class="weather-icon"
+            >
+              <i class="bi bi-cloud-fog"></i>
+            </div>
+            <input
+              type="text"
+              name="city"
+              placeholder="Enter city name"
+              class="geo-input"
+              value="{{ location }}"
+            />
+            <button class="search-button">
+              <div style="width: 25px; height: 25px; color: white">
+                <i class="bi bi-search"></i>
+              </div>
+            </button>
+          </div>
+        </form>
+        {% if error %}
+        <p style="color: red; font-weight: bold">{{ error }}</p>
+        {% endif %}
+        <div class="day-stats">
+  <h2 class="day-stats__temperature">
+    🌡️ <span class="day-stats__temperature_value">{{ current_temp }}</span>°C
+  </h2>
+  <h3 class="day-stats__feelslike">
+    🤗 Feels like:
+    <span class="day-stats__feelslike_value">{{ feels_like }}</span>°
+  </h3>
+  <ul class="day-stats_conditions">
+    <li>
+        <span class="day-stats_condition">
+            <span class="day-stats__humidity">{{ humidity }}</span>% 💧
+        </span>
+        <span class="day-stats__condition_text">Humidity</span>
+    </li>
+    <li>
+        <span class="day-stats_condition">
+            <span class="day-stats__clouds">{{ clouds }}</span>% ☁️
+        </span>
+        <span class="day-stats__condition_text">Clouds</span>
+    </li>
+</ul>
+
+</div>
+
+        <img
+          src="{% static 'img/side-blur.png' %}"
+          class="side-blur"
+          alt="blur"
+        />
+      </section>
+
+      <section class="main-container">
+        <h1 class="secondary-title">
+  Weather Forecast of
+  <span class="weather__city-name">{{ city }}</span>
+</h1>
+
+<h2 class="weather__primary-title">{{ description }}</h2>
+
+<div class="weather__location">
+  <i class="bi bi-geo-alt location-icon"></i>
+  <p class="weather__location-text">
+    <span class="weather__location-city">{{ city }}</span>,
+    <span class="weather__location-country">{{ country }}</span> —
+    <span class="weather__location-date">{{ time }}</span>
+  </p>
+</div>
+
+<div class="weather__primary-stats">
+  <div class="weather__stats-columns">
+    <div class="weather__stats-left">
+      <p>💨 Wind speed: <span class="weatherWindKph">{{ wind }}</span> km/h</p>
+      <p>🌍 Atmospheric pressure: <span class="weatherPressure">{{ pressure }}</span> mb</p>
+    </div>
+    <div class="weather__stats-right">
+      <p>🔺 Max temp: <span class="weatherMaxTemp">{{ MaxTemp }}</span>°C</p>
+      <p>🔻 Min temp: <span class="weatherMinTemp">{{ MinTemp }}</span>°C</p>
+    </div>
+  </div>
+  <div class="weather__stats-bottom">
+    <p>👁️ Visibility: <span class="weatherSnow">{{ visibility }}</span> km/h</p>
+  </div>
+</div>
+
+
+
+
+
+        <section class="forecast-section"">
+          <h2 class="forecast-title"">Hourly Forecast</h2>
+
+          <!-- Real-time Clock -->
+          <div class="clock-container">
+            <div id="current-time" class="current-time"></div>
+          </div>
+
+          <ul class="forecast">
+            <li class="forecast-item">
+              <p class="forecast-time">{{ time1 }}</p>
+              <p class="forecast-temperature">
+                <span class="forecast-temperatureValue">{{ temp1 }}</span>°
+              </p>
+              <p class="forecastWindText">
+                Humidity:
+                <span class="forecast-humidityValue">{{ hum1 }}</span>%
+              </p>
+              <span class="forecast-windDirection" style="display: none;">{{ windDir1 }}</span>
+              <span class="forecast-windSpeed" style="display: none;">{{ wind1 }}</span>
+            </li>
+            <li class="forecast-item">
+              <p class="forecast-time">{{ time2 }}</p>
+              <p class="forecast-temperature">
+                <span class="forecast-temperatureValue">{{ temp2 }}</span>°
+              </p>
+              <p class="forecastWindText">
+                Humidity:
+                <span class="forecast-humidityValue">{{ hum2 }}</span>%
+              </p>
+              <span class="forecast-windDirection" style="display: none;">{{ windDir2 }}</span>
+              <span class="forecast-windSpeed" style="display: none;">{{ wind2 }}</span>
+            </li>
+            <li class="forecast-item">
+              <p class="forecast-time">{{ time3 }}</p>
+              <p class="forecast-temperature">
+                <span class="forecast-temperatureValue">{{ temp3 }}</span>°
+              </p>
+              <p class="forecastWindText">
+                Humidity:
+                <span class="forecast-humidityValue">{{ hum3 }}</span>%
+              </p>
+              <span class="forecast-windDirection" style="display: none;">{{ windDir3 }}</span>
+              <span class="forecast-windSpeed" style="display: none;">{{ wind3 }}</span>
+            </li>
+            <li class="forecast-item">
+              <p class="forecast-time">{{ time4 }}</p>
+              <p class="forecast-temperature">
+                <span class="forecast-temperatureValue">{{ temp4 }}</span>°
+              </p>
+              <p class="forecastWindText">
+                Humidity:
+                <span class="forecast-humidityValue">{{ hum4 }}</span>%
+              </p>
+              <span class="forecast-windDirection" style="display: none;">{{ windDir4 }}</span>
+              <span class="forecast-windSpeed" style="display: none;">{{ wind4 }}</span>
+            </li>
+            <li class="forecast-item">
+              <p class="forecast-time">{{ time5 }}</p>
+              <p class="forecast-temperature">
+                <span class="forecast-temperatureValue">{{ temp5 }}</span>°
+              </p>
+              <p class="forecastWindText">
+                Humidity:
+                <span class="forecast-humidityValue">{{ hum5 }}</span>%
+              </p>
+              <span class="forecast-windDirection" style="display: none;">{{ windDir5 }}</span>
+              <span class="forecast-windSpeed" style="display: none;">{{ wind5 }}</span>
+            </li>
+          </ul>
+
+          <div class="chart-wrapper">
+    <div id="barChartContainer">
+        <canvas id="barChart"></canvas>
+        <div class="humidity-label">Humidity Over Time</div>
+    </div>
+    <div id="lineChartContainer">
+        <canvas id="chart"></canvas>
+        <div class="line-label">Temperature Over Time</div>
+    </div>
+</div>
+
+<!-- Additional Charts Section -->
+<div class="additional-charts">
+  <!-- Wind Speed Gauge -->
+  <div class="gauge-container">
+    <canvas id="windGauge"></canvas>
+    <div class="gauge-label">Wind Speed Monitor</div>
+  </div>
+  
+  <!-- Pressure Chart -->
+  <div class="pressure-container">
+    <canvas id="pressureChart"></canvas>
+    <div class="pressure-label">Atmospheric Pressure Trend</div>
+  </div>
+</div>
+
+<!-- Compass and UV Index Section -->
+<div class="compass-uv-wrapper">
+  <div class="compass-container">
+    <canvas id="compassChart"></canvas>
+    <div class="compass-label">Wind Direction Distribution</div>
+  </div>
+  
+  <!-- UV Index Gauge -->
+  <div class="uv-container">
+    <canvas id="uvGauge"></canvas>
+    <div class="uv-label">UV Index Monitor</div>
+  </div>
+</div>
+
+
+<!-- Weather Alerts -->
+<div class="weather-alerts">
+  {% if wind > 20 %}
+  <div class="alert wind-alert">
+    ⚠️ Strong wind warning: {{ wind }} km/h
+  </div>
+  {% endif %}
+  
+  {% if humidity > 80 %}
+  <div class="alert humidity-alert">
+    💧 High humidity alert: {{ humidity }}%
+  </div>
+  {% endif %}
+  
+  {% if current_temp > 35 %}
+  <div class="alert heat-alert">
+    🌡️ Heat warning: {{ current_temp }}°C
+  </div>
+  {% endif %}
+</div>
+
+<!-- Weather Suggestions -->
+<div class="weather-suggestions">
+  <h3>Today's Recommendations</h3>
+  <div class="suggestions-grid">
+    {% if current_temp > 30 %}
+    <div class="suggestion">🌞 Great day for outdoor activities!</div>
+    {% elif current_temp < 10 %}
+    <div class="suggestion">🧥 Don't forget your heavy jacket!</div>
+    {% else %}
+    <div class="suggestion">👕 Perfect weather for a walk!</div>
+    {% endif %}
+    
+    {% if humidity < 30 %}
+    <div class="suggestion">💧 Stay hydrated - low humidity today</div>
+    {% endif %}
+    
+    {% if wind > 15 %}
+    <div class="suggestion">🎣 Good conditions for sailing or kiting</div>
+    {% endif %}
+  </div>
+</div>
+
+
+        </section>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="{% static 'js/chartSetup.js' %}"></script>
+  </body>
+</html>
